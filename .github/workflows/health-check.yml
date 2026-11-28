@@ -1,0 +1,11 @@
+name: Health Check
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check ShopEase health endpoint
+        run: curl --fail --silent --show-error --max-time 15 http://${{ secrets.EC2_HOST }}/api/health
