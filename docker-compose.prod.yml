@@ -1,0 +1,15 @@
+services:
+  backend:
+    image: ${DOCKERHUB_USERNAME}/shopease-backend:latest
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      DB_SSL: "true"
+  frontend:
+    image: ${DOCKERHUB_USERNAME}/shopease-frontend:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

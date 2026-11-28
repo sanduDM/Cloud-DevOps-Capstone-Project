@@ -1,6 +1,9 @@
 const express = require('express'), cors = require('cors'), bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken'), { Pool } = require('pg');
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+});
 const SECRET = process.env.JWT_SECRET || 'dev-secret';
 const app = express();
 app.use(cors(), express.json());
