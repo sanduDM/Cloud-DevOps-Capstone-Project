@@ -67,7 +67,7 @@ function Shop({ addToCart }) {
   return (
     <>
       <section className="hero">
-        <h1>Shop smart. Live better.</h1>
+        <h1>Shop smart. Live better. 🚀</h1>
         <p>Top gadgets, fashion and home essentials delivered to your door.</p>
         <div className="searchbar"><Search size={18} /><input placeholder="Search products..." value={search} onChange={e => setSearch(e.target.value)} /></div>
       </section>
